@@ -1,6 +1,6 @@
 # WG-RL-06 World_Models_and_Dreamer
 
-> Reinforcement-learning working group (Statera-Workshop) · Book: Vol30 Ch04 · Environments: Breakout, CartPole, FrozenLake, HalfCheetah, InvertedPendulum, MountainCar
+> Reinforcement-learning working group (Statera-Workshop) · Book: Vol30 Ch04 · Environments: Breakout, CartPole, FrozenLake, HalfCheetah, InvertedPendulum, MountainCar, MountainCarContinuous
 
 Latent world models, RSSM, PlaNet, Dreamer V1-V3, JEPA, MuZero.
 
@@ -25,12 +25,12 @@ Model information in this README is generated from the working-group model list 
 | R05 | Action-conditioned JEPA | R04 → (z_t, a_t) → z_{t+1} | [Breakout](Breakout/R05_Action_conditioned_JEPA.py) | Legacy code |  | V30 04_06 |
 | R06 | Multi-horizon JEPA | R05 → H-step chained prediction | [Breakout](Breakout/R06_Multi_horizon_JEPA.py) | Legacy code |  | V30 04_06 |
 | R07 | V-JEPA | R03 → 3D-conv video encoder + tube masks | [Breakout](Breakout/R07_V_JEPA.py) | Legacy code |  | V30 04_06 |
-| W11 | World Models (Ha & Schmidhuber) | W04 → VAE + MDN-RNN + linear controller trained by CMA-ES | planned: CartPole, Breakout | Planned |  | V30 04_02 |
-| W12 | PETS | W03 → probabilistic ensemble dynamics + trajectory sampling + CEM | planned: CartPole, HalfCheetah | Planned |  | V10 07_02 |
-| W13 | MBPO | W12 + F12 → short branched model rollouts feed SAC | planned: MountainCarCont, HalfCheetah | Planned |  | V10 07_02 |
-| W14 | PILCO | W01 → Gaussian-process dynamics + analytic policy gradient | planned: MountainCarCont, InvertedPendulum | Planned |  | V10 07_02 |
-| W15 | TD-MPC | W07 → latent TOLD model + TD value + MPPI planning | planned: CartPole, HalfCheetah | Planned |  | V30 04_04 |
-| W16 | TD-MPC2 | W15 → SimNorm latents, discrete-regression values, multi-task scaling | planned: HalfCheetah | Planned |  | V30 04_05 |
+| W11 | World Models (Ha & Schmidhuber) | W04 → VAE + MDN-RNN + linear controller trained by CMA-ES | [Breakout](Breakout/W11_World_Models.py)<br>[CartPole](CartPole/W11_World_Models.py) | Planned |  | V30 04_02 |
+| W12 | PETS | W03 → probabilistic ensemble dynamics + trajectory sampling + CEM | [CartPole](CartPole/W12_PETS.py)<br>[HalfCheetah](HalfCheetah/W12_PETS.py) | Planned |  | V10 07_02 |
+| W13 | MBPO | W12 + F12 → short branched model rollouts feed SAC | [HalfCheetah](HalfCheetah/W13_MBPO.py)<br>[MountainCarContinuous](MountainCarContinuous/W13_MBPO.py) | Planned |  | V10 07_02 |
+| W14 | PILCO | W01 → Gaussian-process dynamics + analytic policy gradient | [InvertedPendulum](InvertedPendulum/W14_PILCO.py)<br>[MountainCarContinuous](MountainCarContinuous/W14_PILCO.py) | Planned |  | V10 07_02 |
+| W15 | TD-MPC | W07 → latent TOLD model + TD value + MPPI planning | [CartPole](CartPole/W15_TD_MPC.py)<br>[HalfCheetah](HalfCheetah/W15_TD_MPC.py) | Planned |  | V30 04_04 |
+| W16 | TD-MPC2 | W15 → SimNorm latents, discrete-regression values, multi-task scaling | [HalfCheetah](HalfCheetah/W16_TD_MPC2.py) | Planned |  | V30 04_05 |
 | W17 | IRIS | W10 → discrete autoencoder tokens + Transformer world model | planned: Breakout | Planned |  | V30 04_05 |
 | W18 | DIAMOND | W10 → pixel diffusion world model + imagined actor-critic | planned: Breakout | Planned |  | V30 04_05 |
 | W19 | AlphaZero | - → known-rules MCTS + policy/value network, self-play | planned: FrozenLake | Planned |  | V30 04_04 |
@@ -40,7 +40,7 @@ Model information in this README is generated from the working-group model list 
 | S04 | Deep Kalman Filter | W06 → nonlinear Gaussian state-space model with variational inference | [HalfCheetah](HalfCheetah/S04_Deep_Kalman_Filter.py)<br>[InvertedPendulum](InvertedPendulum/S04_Deep_Kalman_Filter.py) | Planned |  | V10 07_01 |
 | S05 | VRNN | W06 → per-step VAE latent inside an RNN | [HalfCheetah](HalfCheetah/S05_VRNN.py)<br>[InvertedPendulum](InvertedPendulum/S05_VRNN.py) | Planned |  | V10 07_01 |
 
-20 of 29 models have code.
+26 of 29 models have code.
 
 ## Results (report seeds 10-14)
 
@@ -93,10 +93,10 @@ A quick check that each model learns at all; not a benchmark result. Full tuning
 |---|---|---|---|---|---|
 | Action_conditioned_JEPA_Breakout | 1 | 0.737 | 0.0 | needs tuning (2027) | test loss 0.7372 -> 2e-06, latent_std 0.0006 |
 | AutoEncoder_Breakout | 1 | 0.186 | 0.0 | learns | test loss 0.1857 -> 7.6e-05 (mean-image 0.000723) |
-| Deep_Kalman_Filter_HalfCheetah | 1 | 1.036 | 0.122 | learns | test loss 1.036 -> 0.1216 (mean-image 1.743) |
-| Deep_Kalman_Filter_InvertedPendulum | 1 | 1.003 | 0.8 | needs tuning (2027) | test loss 1.003 -> 0.7998 (mean-image 1.327) |
-| Deep_Koopman_HalfCheetah | 1 | 1.048 | 0.156 | learns | test loss 1.048 -> 0.1558 (mean-image 1.743) |
-| Deep_Koopman_InvertedPendulum | 1 | 0.981 | 0.27 | learns | test loss 0.9809 -> 0.2702 (mean-image 1.327) |
+| Deep_Kalman_Filter_HalfCheetah | 1 | 1.036 | 0.122 | learns | test loss 1.036 -> 0.1216 (no-change 1.743) |
+| Deep_Kalman_Filter_InvertedPendulum | 1 | 1.003 | 0.8 | needs tuning (2027) | test loss 1.003 -> 0.7998 (no-change 1.327) |
+| Deep_Koopman_HalfCheetah | 1 | 1.048 | 0.156 | learns | test loss 1.048 -> 0.1558 (no-change 1.743) |
+| Deep_Koopman_InvertedPendulum | 1 | 0.981 | 0.27 | learns | test loss 0.9809 -> 0.2702 (no-change 1.327) |
 | Dreamer_V1_Breakout | 1 | 0.167 | 0.54 | learns | gain +0.37 |
 | Dreamer_V1_CartPole | 1 | 29.267 | 171.77 | learns | gain +142.50 |
 | Dreamer_V1_HalfCheetah | 1 | -493.681 | 618.436 | learns | gain +1112.12 |
@@ -108,27 +108,38 @@ A quick check that each model learns at all; not a benchmark result. Full tuning
 | Dreamer_V3_HalfCheetah | 1 | -285.964 | 873.385 | learns | gain +1159.35 |
 | Gaussian_RSSM_CartPole | 1 | 77.8 | 125.324 | learns | gain +47.52 |
 | Gaussian_RSSM_HalfCheetah | 1 | -307.826 | -294.901 | needs tuning (2027) | gain +12.92 |
-| HNN_InvertedPendulum | 1 | 1.329 | 0.062 | learns | test loss 1.329 -> 0.06224 (mean-image 1.327) |
+| HNN_InvertedPendulum | 1 | 1.329 | 0.062 | learns | test loss 1.329 -> 0.06224 (no-change 1.327) |
 | I_JEPA_Breakout | 1 | 0.824 | 0.0 | needs tuning (2027) | test loss 0.8241 -> 2e-06, latent_std 0.001 |
 | Latent_Representation_AE_Breakout | 1 | 0.186 | 0.0 | learns | test loss 0.1857 -> 7.7e-05 (mean-image 0.000723) |
 | Latent_Representation_AE_HalfCheetah | 1 | 1.005 | 0.263 | learns | test loss 1.005 -> 0.2631 (mean-image 1.013) |
 | Latent_World_Model_CartPole | 1 | 359.6 | 302.75 | needs tuning (2027) | gain -56.85 |
 | Latent_World_Model_HalfCheetah | 1 | -268.871 | -270.429 | needs tuning (2027) | gain -1.56 |
 | Masked_AutoEncoder_Breakout | 1 | 0.186 | 0.0 | learns | test loss 0.1857 -> 0.000178 (mean-image 0.000723) |
+| MBPO_HalfCheetah | 1 | -258.863 | 1785.897 | learns | gain +2044.76 |
+| MBPO_MountainCarContinuous | 1 | -20.559 | -14.905 | learns | gain +5.65 |
 | Multi_horizon_JEPA_Breakout | 1 | 0.739 | 0.0 | needs tuning (2027) | test loss 0.7388 -> 1e-06, latent_std 0.0008 |
 | MuZero_CartPole | 1 | 21.308 | 118.78 | learns | gain +97.47 |
 | MuZero_FrozenLake | 1 | 0.0 | 0.0 | needs tuning (2027) | gain +0.00 |
 | MuZero_MountainCar | 1 | -200.0 | -200.0 | needs tuning (2027) | gain +0.00 |
-| Neural_ODE_HalfCheetah | 1 | 1.754 | 0.132 | learns | test loss 1.754 -> 0.1324 (mean-image 1.743) |
-| Neural_ODE_InvertedPendulum | 1 | 1.415 | 0.058 | learns | test loss 1.415 -> 0.0577 (mean-image 1.327) |
+| Neural_ODE_HalfCheetah | 1 | 1.754 | 0.132 | learns | test loss 1.754 -> 0.1324 (no-change 1.743) |
+| Neural_ODE_InvertedPendulum | 1 | 1.415 | 0.058 | learns | test loss 1.415 -> 0.0577 (no-change 1.327) |
+| PETS_CartPole | 1 | 19.8 | 68.182 | learns | gain +48.38 |
+| PETS_HalfCheetah | 1 | -258.863 | 1053.681 | learns | gain +1312.54 |
+| PILCO_InvertedPendulum | 1 | 48.4 | 374.375 | learns | gain +325.98 |
+| PILCO_MountainCarContinuous | 1 | -86.622 | -72.268 | learns | gain +14.35 |
 | PlaNet_CartPole | 1 | 105.0 | 134.657 | learns | gain +29.66 |
 | PlaNet_HalfCheetah | 1 | -17.523 | -15.736 | learns | gain +1.79 |
+| TD_MPC2_HalfCheetah | 1 | -258.863 | 2255.85 | learns | gain +2514.71 |
+| TD_MPC_CartPole | 1 | 24.909 | 40.59 | learns | gain +15.68 |
+| TD_MPC_HalfCheetah | 1 | -258.863 | 4543.189 | learns | gain +4802.05 |
 | Temporal_JEPA_Breakout | 1 | 0.64 | 0.0 | needs tuning (2027) | test loss 0.6399 -> 3.8e-05, latent_std 0.0094 |
 | V_JEPA_Breakout | 1 | 0.761 | 0.0 | needs tuning (2027) | test loss 0.7607 -> 1e-06, latent_std 0.0001 |
-| VRNN_HalfCheetah | 1 | 1.042 | 0.094 | learns | test loss 1.042 -> 0.09405 (mean-image 1.743) |
-| VRNN_InvertedPendulum | 1 | 1.002 | 0.169 | learns | test loss 1.002 -> 0.1687 (mean-image 1.327) |
+| VRNN_HalfCheetah | 1 | 1.042 | 0.094 | learns | test loss 1.042 -> 0.09405 (no-change 1.743) |
+| VRNN_InvertedPendulum | 1 | 1.002 | 0.169 | learns | test loss 1.002 -> 0.1687 (no-change 1.327) |
+| World_Models_Breakout | 1 | 1.357 | 1.28 | needs tuning (2027) | gain -0.08 |
+| World_Models_CartPole | 1 | 20.489 | 48.07 | learns | gain +27.58 |
 
-24 of 36 runs learn. Source: results/learning_check.csv
+34 of 47 runs learn. Source: results/learning_check.csv
 
 ## How to run (Windows 10, Anaconda Prompt)
 
@@ -151,6 +162,7 @@ Each run writes `runs/<Algorithm>_<Environment>/seed<k>/` (`summary.json`, a CSV
 - World models and Dreamer: `--steps` counts environment steps including the random prefill. Breakout uses the ALE preprocessing of the original scripts (frame skip 4, 84 × 84 RGB, no episode end on life loss, FIRE after reset) and episodes capped at 200 agent steps; Breakout has no reward threshold, so only the learning curve is judged.
 - Representation learning (W04, R01–R07) uses no reward: `--steps` counts gradient steps on random-action frames, the last 10% are held out, and the learning check requires the held-out loss to halve, the autoencoders to beat the mean-image baseline and the JEPA target latents not to collapse (`latent_std` >= 0.05).
 - Learned dynamics (S01–S05: Neural ODE, HNN, Deep Koopman, Deep Kalman Filter, VRNN) use no reward: data are episodes of a noisy rule policy (InvertedPendulum) or random actions (HalfCheetah), the last 10% of the episodes are held out, `--steps` counts gradient steps, and the learning check requires the held-out 16-step open-loop prediction error (normalized MSE, after 8 context states) to halve and to beat the no-change baseline. HNN uses the generalized velocities in place of canonical momenta and adds learned damping and an input map (port-Hamiltonian form).
+- W11–W16 (World Models, PETS, MBPO, PILCO, TD-MPC, TD-MPC2) count environment steps in `--steps`. World Models: V and M are trained on random rollouts and the linear controller C is evolved by CMA-ES with real-environment returns (no training inside the dream); on CartPole V is an MLP VAE of the 4-dimensional state. PETS uses the known reward and termination functions, as in the paper. MBPO uses a learned reward and the known termination. PILCO propagates sampled particles through the GP instead of the analytic moment matching. On CartPole, PETS and TD-MPC plan a continuous a in [-1, 1] and send a > 0 as action 1.
 
 ## Pseudocode
 
@@ -472,6 +484,113 @@ for k = 1, K do
     every K/10 steps: loss on D_test
 end for
 Report the final D_test loss and the spread of the target latents (collapse check)
+```
+
+### W11 World Models (Ha & Schmidhuber)
+
+Parent: W04 · Change: VAE + MDN-RNN + linear controller trained by CMA-ES
+
+```text
+Input  : V = VAE (frame → z), M = MDN-RNN (LSTM: [z_t, a_t] → mixture of Gaussians for z_{t+1}, done),   ◀
+             C = linear controller a = argmax(W [z_t, h_t] + b)
+Parameters : share of random steps, V and M gradient steps, CMA-ES population λ, σ_0
+Collect episodes with uniformly random actions
+Train V on the collected frames: reconstruction + KL (KL floored at a tolerance)   ◀
+Encode the frames with V (mean z); train M on sequences: −log p(z_{t+1} | z_{≤t}, a_{≤t}) + BCE(done)   ◀
+for generation = 1, … until the step budget is used do   ◀
+      sample λ controller parameter vectors from CMA-ES; score each by its return in the real environment
+      (z from V, h from M at every step); update the CMA-ES mean, step size and covariance
+end for
+```
+
+### W12 PETS
+
+Parent: W03 · Change: probabilistic ensemble dynamics + trajectory sampling + CEM
+
+```text
+Input  : probabilistic ensemble of E networks f_e(s, a) = N(μ_e, Σ_e) for Δs; known reward and termination   ◀
+Parameters : candidates N, particles P, horizon H, CEM iterations, elites
+Collect episodes with random actions
+for episode = 1, … until the step budget is used do
+    Train every member on its own bootstrap minibatches of all data: Gaussian NLL (+ bounds on log σ²)   ◀
+    for each step of the episode do
+        CEM over action sequences: each candidate is simulated with P particles (TS-∞: particle p stays with member   ◀
+            p mod E, s' ~ N(μ, Σ)); score = mean predicted return; refit mean and std to the elites
+        Execute the first action of the mean sequence; store (s, a, s'); shift the mean
+    end for
+end for
+```
+
+### W13 MBPO
+
+Parent: W12 + F12 · Change: short branched model rollouts feed SAC
+
+```text
+Input  : probabilistic ensemble for (Δs, r), SAC policy π_φ, twin critics Q_θ1, Q_θ2   ◀
+Parameters : rollout length k, rollouts per model update, real-data ratio, policy updates G per step
+for each environment step do
+    Take a ~ π_φ (uniform random during warm-up); add the transition to D_env
+    every F steps: train the ensemble on D_env   ◀
+        Branched rollouts: from real states of D_env, roll π_φ k steps in a random member; add to D_model   ◀
+    G SAC updates on minibatches of D_env (ratio) ∪ D_model   ◀
+end for
+```
+
+### W14 PILCO
+
+Parent: W01 · Change: Gaussian-process dynamics + analytic policy gradient
+
+```text
+Input  : Gaussian-process dynamics (one GP per state dimension, SE-ARD kernel) for Δs,   ◀
+             RBF policy u = u_max (9 sin ũ + sin 3ũ)/8, saturating cost c(s) = 1 − exp(−½ (s − s*)ᵀ W (s − s*))
+Parameters : planning horizon T, particles, policy and GP iterations, data cap
+for episode = 1, … until the step budget is used do   (the first one with random actions)
+    Run the current policy on the real system; add (s, u, Δs) to D
+    Fit the GP hyperparameters by maximizing the marginal likelihood on D (capped subset)   ◀
+    Policy improvement: propagate particles from the start-state distribution through the GP predictive   ◀
+        distribution for T steps (reparameterized samples, instead of the original moment matching);
+        gradient step on the expected cost Σ_t E[c(s_t)]
+end for
+```
+
+### W15 TD-MPC
+
+Parent: W07 · Change: latent TOLD model + TD value + MPPI planning
+
+```text
+Input  : TOLD latent model: encoder z = h(s), dynamics z' = d(z, a), reward R(z, a), Q-functions, policy π(z);
+             target copy (2 Q)
+Parameters : planning horizon H, samples N, policy samples N_π, iterations, elites K, temperature τ, ρ
+(CartPole only: a termination head c(z) is added; planning multiplies by Π(1 − c), BCE on the done flag)
+for each environment step do
+    Latent MPPI: N Gaussian sequences + N_π policy sequences; value = Σ γ^t R + γ^H Q(z_H, π(z_H));
+        refit mean/std to the top K weighted by exp(τ · value); act with a sampled elite (random during seed steps)
+    Sample sequences (s_t, a_t, r_t, s_{t+1}), t = 0 … H_train − 1
+    Unroll z_{t+1} = d(z_t, a_t) from z_0 = h(s_0): Σ ρ^t [c_1 ‖z_{t+1} − h⁻(s_{t+1})‖² + c_2 ℓ(R, r_t)
+        + c_3 ℓ(Q, r_t + γ min Q⁻(h⁻(s_{t+1}), π(·)))]  (ℓ = squared error)
+    Policy: −Σ ρ^t min Q(z_t, π(z_t)) on detached latents (exploration std decays linearly)
+    Polyak update of the target copy
+end for
+```
+
+### W16 TD-MPC2
+
+Parent: W15 · Change: SimNorm latents, discrete-regression values, multi-task scaling
+
+```text
+Input  : TOLD latent model: encoder z = h(s), dynamics z' = d(z, a), reward R(z, a), Q-functions, policy π(z);   ◀
+             target copy (SimNorm latents, LayerNorm + Mish, 5 Q with dropout, two-hot discrete regression of R and Q)
+Parameters : planning horizon H, samples N, policy samples N_π, iterations, elites K, temperature τ, ρ
+(CartPole only: a termination head c(z) is added; planning multiplies by Π(1 − c), BCE on the done flag)
+for each environment step do
+    Latent MPPI: N Gaussian sequences + N_π policy sequences; value = Σ γ^t R + γ^H Q(z_H, π(z_H));
+        refit mean/std to the top K weighted by exp(τ · value); act with a sampled elite (random during seed steps)
+    Sample sequences (s_t, a_t, r_t, s_{t+1}), t = 0 … H_train − 1
+    Unroll z_{t+1} = d(z_t, a_t) from z_0 = h(s_0): Σ ρ^t [c_1 ‖z_{t+1} − h⁻(s_{t+1})‖² + c_2 ℓ(R, r_t)   ◀
+        + c_3 ℓ(Q, r_t + γ avg of 2 random Q⁻(h⁻(s_{t+1}), π(·)))]  (ℓ = cross-entropy on two-hot targets)
+    Policy: Σ ρ^t [α log π(a|z_t) − Q(z_t, a)/S]  (S = running 5–95% range of Q, maximum entropy)   ◀
+    Polyak update of the target copy
+end for
 ```
 
 ### S01 Neural ODE (dynamics)

@@ -1,10 +1,10 @@
 name,seed,episodes,initial,final,solved,normalized,bc_normalized,verdict,basis,wall_sec
 Action_conditioned_JEPA_Breakout,1,,0.737,0.0,,,,needs tuning (2027),"test loss 0.7372 -> 2e-06, latent_std 0.0006",79.9
 AutoEncoder_Breakout,1,,0.186,0.0,,,,learns,test loss 0.1857 -> 7.6e-05 (mean-image 0.000723),136.6
-Deep_Kalman_Filter_HalfCheetah,1,,1.036,0.122,,,,learns,test loss 1.036 -> 0.1216 (mean-image 1.743),443.3
-Deep_Kalman_Filter_InvertedPendulum,1,,1.003,0.8,,,,needs tuning (2027),test loss 1.003 -> 0.7998 (mean-image 1.327),452.8
-Deep_Koopman_HalfCheetah,1,,1.048,0.156,,,,learns,test loss 1.048 -> 0.1558 (mean-image 1.743),94.5
-Deep_Koopman_InvertedPendulum,1,,0.981,0.27,,,,learns,test loss 0.9809 -> 0.2702 (mean-image 1.327),97.4
+Deep_Kalman_Filter_HalfCheetah,1,,1.036,0.122,,,,learns,test loss 1.036 -> 0.1216 (no-change 1.743),443.3
+Deep_Kalman_Filter_InvertedPendulum,1,,1.003,0.8,,,,needs tuning (2027),test loss 1.003 -> 0.7998 (no-change 1.327),452.8
+Deep_Koopman_HalfCheetah,1,,1.048,0.156,,,,learns,test loss 1.048 -> 0.1558 (no-change 1.743),94.5
+Deep_Koopman_InvertedPendulum,1,,0.981,0.27,,,,learns,test loss 0.9809 -> 0.2702 (no-change 1.327),97.4
 Dreamer_V1_Breakout,1,124,0.167,0.54,False,,,learns,gain +0.37,730.7
 Dreamer_V1_CartPole,1,155,29.267,171.77,False,,,learns,gain +142.50,844.4
 Dreamer_V1_HalfCheetah,1,48,-493.681,618.436,False,,,learns,gain +1112.12,1389.2
@@ -16,22 +16,33 @@ Dreamer_V3_CartPole,1,195,24.526,110.59,False,,,learns,gain +86.06,968.3
 Dreamer_V3_HalfCheetah,1,48,-285.964,873.385,False,,,learns,gain +1159.35,1484.1
 Gaussian_RSSM_CartPole,1,37,77.8,125.324,False,,,learns,gain +47.52,170.9
 Gaussian_RSSM_HalfCheetah,1,20,-307.826,-294.901,False,,,needs tuning (2027),gain +12.92,352.7
-HNN_InvertedPendulum,1,,1.329,0.062,,,,learns,test loss 1.329 -> 0.06224 (mean-image 1.327),421.5
+HNN_InvertedPendulum,1,,1.329,0.062,,,,learns,test loss 1.329 -> 0.06224 (no-change 1.327),421.5
 I_JEPA_Breakout,1,,0.824,0.0,,,,needs tuning (2027),"test loss 0.8241 -> 2e-06, latent_std 0.001",96.6
 Latent_Representation_AE_Breakout,1,,0.186,0.0,,,,learns,test loss 0.1857 -> 7.7e-05 (mean-image 0.000723),123.5
 Latent_Representation_AE_HalfCheetah,1,,1.005,0.263,,,,learns,test loss 1.005 -> 0.2631 (mean-image 1.013),15.0
 Latent_World_Model_CartPole,1,16,359.6,302.75,False,,,needs tuning (2027),gain -56.85,65.3
 Latent_World_Model_HalfCheetah,1,20,-268.871,-270.429,False,,,needs tuning (2027),gain -1.56,203.5
 Masked_AutoEncoder_Breakout,1,,0.186,0.0,,,,learns,test loss 0.1857 -> 0.000178 (mean-image 0.000723),155.4
+MBPO_HalfCheetah,1,25,-258.863,1785.897,False,,,learns,gain +2044.76,3312.1
+MBPO_MountainCarContinuous,1,7,-20.559,-14.905,False,,,learns,gain +5.65,750.3
 Multi_horizon_JEPA_Breakout,1,,0.739,0.0,,,,needs tuning (2027),"test loss 0.7388 -> 1e-06, latent_std 0.0008",375.0
 MuZero_CartPole,1,133,21.308,118.78,False,,,learns,gain +97.47,561.5
 MuZero_FrozenLake,1,33,0.0,0.0,False,,,needs tuning (2027),gain +0.00,60.4
 MuZero_MountainCar,1,125,-200.0,-200.0,False,,,needs tuning (2027),gain +0.00,1094.9
-Neural_ODE_HalfCheetah,1,,1.754,0.132,,,,learns,test loss 1.754 -> 0.1324 (mean-image 1.743),141.2
-Neural_ODE_InvertedPendulum,1,,1.415,0.058,,,,learns,test loss 1.415 -> 0.0577 (mean-image 1.327),147.9
+Neural_ODE_HalfCheetah,1,,1.754,0.132,,,,learns,test loss 1.754 -> 0.1324 (no-change 1.743),141.2
+Neural_ODE_InvertedPendulum,1,,1.415,0.058,,,,learns,test loss 1.415 -> 0.0577 (no-change 1.327),147.9
+PETS_CartPole,1,55,19.8,68.182,False,,,learns,gain +48.38,371.0
+PETS_HalfCheetah,1,25,-258.863,1053.681,False,,,learns,gain +1312.54,3383.5
+PILCO_InvertedPendulum,1,8,48.4,374.375,False,,,learns,gain +325.98,124.6
+PILCO_MountainCarContinuous,1,6,-86.622,-72.268,False,,,learns,gain +14.35,260.6
 PlaNet_CartPole,1,35,105.0,134.657,False,,,learns,gain +29.66,339.6
 PlaNet_HalfCheetah,1,20,-17.523,-15.736,False,,,learns,gain +1.79,1063.4
+TD_MPC2_HalfCheetah,1,50,-258.863,2255.85,False,,,learns,gain +2514.71,7289.4
+TD_MPC_CartPole,1,221,24.909,40.59,False,,,learns,gain +15.68,632.4
+TD_MPC_HalfCheetah,1,50,-258.863,4543.189,False,,,learns,gain +4802.05,3425.1
 Temporal_JEPA_Breakout,1,,0.64,0.0,,,,needs tuning (2027),"test loss 0.6399 -> 3.8e-05, latent_std 0.0094",134.4
 V_JEPA_Breakout,1,,0.761,0.0,,,,needs tuning (2027),"test loss 0.7607 -> 1e-06, latent_std 0.0001",300.5
-VRNN_HalfCheetah,1,,1.042,0.094,,,,learns,test loss 1.042 -> 0.09405 (mean-image 1.743),583.8
-VRNN_InvertedPendulum,1,,1.002,0.169,,,,learns,test loss 1.002 -> 0.1687 (mean-image 1.327),578.5
+VRNN_HalfCheetah,1,,1.042,0.094,,,,learns,test loss 1.042 -> 0.09405 (no-change 1.743),583.8
+VRNN_InvertedPendulum,1,,1.002,0.169,,,,learns,test loss 1.002 -> 0.1687 (no-change 1.327),578.5
+World_Models_Breakout,1,144,1.357,1.28,False,,,needs tuning (2027),gain -0.08,209.4
+World_Models_CartPole,1,1354,20.489,48.07,False,,,learns,gain +27.58,175.2
