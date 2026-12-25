@@ -5,6 +5,7 @@ Deep_Kalman_Filter_HalfCheetah,1,,1.036,0.122,,,,learns,test loss 1.036 -> 0.121
 Deep_Kalman_Filter_InvertedPendulum,1,,1.003,0.8,,,,needs tuning (2027),test loss 1.003 -> 0.7998 (no-change 1.327),452.8
 Deep_Koopman_HalfCheetah,1,,1.048,0.156,,,,learns,test loss 1.048 -> 0.1558 (no-change 1.743),94.5
 Deep_Koopman_InvertedPendulum,1,,0.981,0.27,,,,learns,test loss 0.9809 -> 0.2702 (no-change 1.327),97.4
+DIAMOND_Breakout,1,145,1.357,1.31,False,,,needs tuning (2027),gain -0.05,957.1
 Dreamer_V1_Breakout,1,124,0.167,0.54,False,,,learns,gain +0.37,730.7
 Dreamer_V1_CartPole,1,155,29.267,171.77,False,,,learns,gain +142.50,844.4
 Dreamer_V1_HalfCheetah,1,48,-493.681,618.436,False,,,learns,gain +1112.12,1389.2
@@ -18,6 +19,7 @@ Gaussian_RSSM_CartPole,1,37,77.8,125.324,False,,,learns,gain +47.52,170.9
 Gaussian_RSSM_HalfCheetah,1,20,-307.826,-294.901,False,,,needs tuning (2027),gain +12.92,352.7
 HNN_InvertedPendulum,1,,1.329,0.062,,,,learns,test loss 1.329 -> 0.06224 (no-change 1.327),421.5
 I_JEPA_Breakout,1,,0.824,0.0,,,,needs tuning (2027),"test loss 0.8241 -> 2e-06, latent_std 0.001",96.6
+IRIS_Breakout,1,146,1.357,1.35,False,,,needs tuning (2027),gain -0.01,2786.0
 Latent_Representation_AE_Breakout,1,,0.186,0.0,,,,learns,test loss 0.1857 -> 7.7e-05 (mean-image 0.000723),123.5
 Latent_Representation_AE_HalfCheetah,1,,1.005,0.263,,,,learns,test loss 1.005 -> 0.2631 (mean-image 1.013),15.0
 Latent_World_Model_CartPole,1,16,359.6,302.75,False,,,needs tuning (2027),gain -56.85,65.3

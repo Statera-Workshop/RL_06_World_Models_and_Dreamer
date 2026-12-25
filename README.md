@@ -31,8 +31,8 @@ Model information in this README is generated from the working-group model list 
 | W14 | PILCO | W01 → Gaussian-process dynamics + analytic policy gradient | [InvertedPendulum](InvertedPendulum/W14_PILCO.py)<br>[MountainCarContinuous](MountainCarContinuous/W14_PILCO.py) | Planned |  | V10 07_02 |
 | W15 | TD-MPC | W07 → latent TOLD model + TD value + MPPI planning | [CartPole](CartPole/W15_TD_MPC.py)<br>[HalfCheetah](HalfCheetah/W15_TD_MPC.py) | Planned |  | V30 04_04 |
 | W16 | TD-MPC2 | W15 → SimNorm latents, discrete-regression values, multi-task scaling | [HalfCheetah](HalfCheetah/W16_TD_MPC2.py) | Planned |  | V30 04_05 |
-| W17 | IRIS | W10 → discrete autoencoder tokens + Transformer world model | planned: Breakout | Planned |  | V30 04_05 |
-| W18 | DIAMOND | W10 → pixel diffusion world model + imagined actor-critic | planned: Breakout | Planned |  | V30 04_05 |
+| W17 | IRIS | W10 → discrete autoencoder tokens + Transformer world model | [Breakout](Breakout/W17_IRIS.py) | Planned |  | V30 04_05 |
+| W18 | DIAMOND | W10 → pixel diffusion world model + imagined actor-critic | [Breakout](Breakout/W18_DIAMOND.py) | Planned |  | V30 04_05 |
 | W19 | AlphaZero | - → known-rules MCTS + policy/value network, self-play | planned: FrozenLake | Planned |  | V30 04_04 |
 | S01 | Neural ODE (dynamics) | W01 → continuous-time dynamics with an ODE solver | [HalfCheetah](HalfCheetah/S01_Neural_ODE.py)<br>[InvertedPendulum](InvertedPendulum/S01_Neural_ODE.py) | Planned |  | V10 07_01 |
 | S02 | HNN (Hamiltonian NN) | S01 → energy-conserving dynamics from a learned Hamiltonian | [InvertedPendulum](InvertedPendulum/S02_HNN.py) | Planned |  | V10 07_01 |
@@ -40,18 +40,18 @@ Model information in this README is generated from the working-group model list 
 | S04 | Deep Kalman Filter | W06 → nonlinear Gaussian state-space model with variational inference | [HalfCheetah](HalfCheetah/S04_Deep_Kalman_Filter.py)<br>[InvertedPendulum](InvertedPendulum/S04_Deep_Kalman_Filter.py) | Planned |  | V10 07_01 |
 | S05 | VRNN | W06 → per-step VAE latent inside an RNN | [HalfCheetah](HalfCheetah/S05_VRNN.py)<br>[InvertedPendulum](InvertedPendulum/S05_VRNN.py) | Planned |  | V10 07_01 |
 
-26 of 29 models have code.
+28 of 29 models have code.
 
 ## Results (report seeds 10-14)
 
 | Run | Seeds | Solved | Mean solved episode | Final 100-episode mean | Other metrics (mean) |
 |---|---|---|---|---|---|
-| Action_conditioned_JEPA_Breakout | 5 | - | - | - | - |
-| AutoEncoder_Breakout | 5 | - | - | - | - |
-| Deep_Kalman_Filter_HalfCheetah | 5 | - | - | - | - |
-| Deep_Kalman_Filter_InvertedPendulum | 5 | - | - | - | - |
-| Deep_Koopman_HalfCheetah | 5 | - | - | - | - |
-| Deep_Koopman_InvertedPendulum | 5 | - | - | - | - |
+| Action_conditioned_JEPA_Breakout | 5 | - | - | - | initial_loss 0.7431, final_loss 0.1317, latent_std 0.8804 |
+| AutoEncoder_Breakout | 5 | - | - | - | initial_loss 0.1769, final_loss 6.24e-05, baseline_loss 0.0007518 |
+| Deep_Kalman_Filter_HalfCheetah | 5 | - | - | - | initial_loss 1.021, final_loss 2.61, baseline_loss 1.757 |
+| Deep_Kalman_Filter_InvertedPendulum | 5 | - | - | - | initial_loss 1.008, final_loss 0.5941, baseline_loss 1.321 |
+| Deep_Koopman_HalfCheetah | 5 | - | - | - | initial_loss 1.019, final_loss 231.3, baseline_loss 1.757 |
+| Deep_Koopman_InvertedPendulum | 5 | - | - | - | initial_loss 1.024, final_loss 0.1747, baseline_loss 1.321 |
 | Dreamer_V1_Breakout | 5 | 0/5 | - | 0.750 | - |
 | Dreamer_V1_CartPole | 5 | 0/5 | - | 160.542 | - |
 | Dreamer_V1_HalfCheetah | 5 | 0/5 | - | 1399.359 | - |
@@ -63,25 +63,36 @@ Model information in this README is generated from the working-group model list 
 | Dreamer_V3_HalfCheetah | 5 | 0/5 | - | 1654.044 | - |
 | Gaussian_RSSM_CartPole | 5 | 0/5 | - | 188.190 | - |
 | Gaussian_RSSM_HalfCheetah | 5 | 0/5 | - | -258.717 | - |
-| HNN_InvertedPendulum | 5 | - | - | - | - |
-| I_JEPA_Breakout | 5 | - | - | - | - |
-| Latent_Representation_AE_Breakout | 5 | - | - | - | - |
-| Latent_Representation_AE_HalfCheetah | 5 | - | - | - | - |
+| HNN_InvertedPendulum | 5 | - | - | - | initial_loss 1.324, final_loss 0.02742, baseline_loss 1.321 |
+| I_JEPA_Breakout | 5 | - | - | - | initial_loss 0.7359, final_loss 0.03833, latent_std 0.7648 |
+| Latent_Representation_AE_Breakout | 5 | - | - | - | initial_loss 0.1769, final_loss 6.12e-05, baseline_loss 0.0007518 |
+| Latent_Representation_AE_HalfCheetah | 5 | - | - | - | initial_loss 1.057, final_loss 0.1582, baseline_loss 1.066 |
 | Latent_World_Model_CartPole | 5 | 0/5 | - | 409.654 | - |
 | Latent_World_Model_HalfCheetah | 5 | 0/5 | - | -163.895 | - |
-| Masked_AutoEncoder_Breakout | 5 | - | - | - | - |
+| MBPO_HalfCheetah | 5 | 4/5 | 99 | 5042.610 | - |
+| MBPO_MountainCarContinuous | 5 | 0/5 | - | -4.150 | - |
+| Masked_AutoEncoder_Breakout | 5 | - | - | - | initial_loss 0.1769, final_loss 8.62e-05, baseline_loss 0.0007518 |
 | MuZero_CartPole | 5 | 0/5 | - | 227.600 | - |
 | MuZero_FrozenLake | 5 | 0/5 | - | 0.008 | - |
 | MuZero_MountainCar | 5 | 0/5 | - | -200.000 | - |
-| Multi_horizon_JEPA_Breakout | 5 | - | - | - | - |
-| Neural_ODE_HalfCheetah | 5 | - | - | - | - |
-| Neural_ODE_InvertedPendulum | 5 | - | - | - | - |
+| Multi_horizon_JEPA_Breakout | 5 | - | - | - | initial_loss 0.7466, final_loss 0.1138, latent_std 0.8143 |
+| Neural_ODE_HalfCheetah | 5 | - | - | - | initial_loss 1.778, final_loss 0.2184, baseline_loss 1.757 |
+| Neural_ODE_InvertedPendulum | 5 | - | - | - | initial_loss 1.335, final_loss 0.02982, baseline_loss 1.321 |
+| PETS_CartPole | 5 | 0/5 | - | 182.273 | - |
+| PETS_HalfCheetah | 5 | 2/5 | 99 | 4630.363 | - |
+| PILCO_InvertedPendulum | 3 | 0/3 | - | 289.776 | - |
+| PILCO_MountainCarContinuous | 5 | 0/5 | - | 1.900 | - |
 | PlaNet_CartPole | 5 | 0/5 | - | 250.294 | - |
 | PlaNet_HalfCheetah | 5 | 0/5 | - | -15.244 | - |
-| Temporal_JEPA_Breakout | 5 | - | - | - | - |
-| VRNN_HalfCheetah | 5 | - | - | - | - |
-| VRNN_InvertedPendulum | 5 | - | - | - | - |
-| V_JEPA_Breakout | 5 | - | - | - | - |
+| TD_MPC2_HalfCheetah | 5 | 3/5 | 123 | 5434.887 | - |
+| TD_MPC_CartPole | 5 | 0/5 | - | 91.756 | - |
+| TD_MPC_HalfCheetah | 5 | 5/5 | 102 | 7877.576 | - |
+| Temporal_JEPA_Breakout | 5 | - | - | - | initial_loss 0.7123, final_loss 0.1517, latent_std 0.9351 |
+| VRNN_HalfCheetah | 5 | - | - | - | initial_loss 1.019, final_loss 0.1167, baseline_loss 1.757 |
+| VRNN_InvertedPendulum | 5 | - | - | - | initial_loss 1.009, final_loss 0.0963, baseline_loss 1.321 |
+| V_JEPA_Breakout | 5 | - | - | - | initial_loss 0.7433, final_loss 0.004376, latent_std 0.5468 |
+| World_Models_Breakout | 5 | 0/5 | - | 1.588 | - |
+| World_Models_CartPole | 5 | 0/5 | - | 149.494 | - |
 
 Source: results/summary.csv; curves: results/curves/
 
@@ -97,6 +108,7 @@ A quick check that each model learns at all; not a benchmark result. Full tuning
 | Deep_Kalman_Filter_InvertedPendulum | 1 | 1.003 | 0.8 | needs tuning (2027) | test loss 1.003 -> 0.7998 (no-change 1.327) |
 | Deep_Koopman_HalfCheetah | 1 | 1.048 | 0.156 | learns | test loss 1.048 -> 0.1558 (no-change 1.743) |
 | Deep_Koopman_InvertedPendulum | 1 | 0.981 | 0.27 | learns | test loss 0.9809 -> 0.2702 (no-change 1.327) |
+| DIAMOND_Breakout | 1 | 1.357 | 1.31 | needs tuning (2027) | gain -0.05 |
 | Dreamer_V1_Breakout | 1 | 0.167 | 0.54 | learns | gain +0.37 |
 | Dreamer_V1_CartPole | 1 | 29.267 | 171.77 | learns | gain +142.50 |
 | Dreamer_V1_HalfCheetah | 1 | -493.681 | 618.436 | learns | gain +1112.12 |
@@ -110,6 +122,7 @@ A quick check that each model learns at all; not a benchmark result. Full tuning
 | Gaussian_RSSM_HalfCheetah | 1 | -307.826 | -294.901 | needs tuning (2027) | gain +12.92 |
 | HNN_InvertedPendulum | 1 | 1.329 | 0.062 | learns | test loss 1.329 -> 0.06224 (no-change 1.327) |
 | I_JEPA_Breakout | 1 | 0.824 | 0.0 | needs tuning (2027) | test loss 0.8241 -> 2e-06, latent_std 0.001 |
+| IRIS_Breakout | 1 | 1.357 | 1.35 | needs tuning (2027) | gain -0.01 |
 | Latent_Representation_AE_Breakout | 1 | 0.186 | 0.0 | learns | test loss 0.1857 -> 7.7e-05 (mean-image 0.000723) |
 | Latent_Representation_AE_HalfCheetah | 1 | 1.005 | 0.263 | learns | test loss 1.005 -> 0.2631 (mean-image 1.013) |
 | Latent_World_Model_CartPole | 1 | 359.6 | 302.75 | needs tuning (2027) | gain -56.85 |
@@ -139,7 +152,7 @@ A quick check that each model learns at all; not a benchmark result. Full tuning
 | World_Models_Breakout | 1 | 1.357 | 1.28 | needs tuning (2027) | gain -0.08 |
 | World_Models_CartPole | 1 | 20.489 | 48.07 | learns | gain +27.58 |
 
-34 of 47 runs learn. Source: results/learning_check.csv
+34 of 49 runs learn. Source: results/learning_check.csv
 
 ## How to run (Windows 10, Anaconda Prompt)
 
@@ -163,6 +176,7 @@ Each run writes `runs/<Algorithm>_<Environment>/seed<k>/` (`summary.json`, a CSV
 - Representation learning (W04, R01–R07) uses no reward: `--steps` counts gradient steps on random-action frames, the last 10% are held out, and the learning check requires the held-out loss to halve, the autoencoders to beat the mean-image baseline and the JEPA target latents not to collapse (`latent_std` >= 0.05).
 - Learned dynamics (S01–S05: Neural ODE, HNN, Deep Koopman, Deep Kalman Filter, VRNN) use no reward: data are episodes of a noisy rule policy (InvertedPendulum) or random actions (HalfCheetah), the last 10% of the episodes are held out, `--steps` counts gradient steps, and the learning check requires the held-out 16-step open-loop prediction error (normalized MSE, after 8 context states) to halve and to beat the no-change baseline. HNN uses the generalized velocities in place of canonical momenta and adds learned damping and an input map (port-Hamiltonian form).
 - W11–W16 (World Models, PETS, MBPO, PILCO, TD-MPC, TD-MPC2) count environment steps in `--steps`. World Models: V and M are trained on random rollouts and the linear controller C is evolved by CMA-ES with real-environment returns (no training inside the dream); on CartPole V is an MLP VAE of the 4-dimensional state. PETS uses the known reward and termination functions, as in the paper. MBPO uses a learned reward and the known termination. PILCO propagates sampled particles through the GP instead of the analytic moment matching. On CartPole, PETS and TD-MPC plan a continuous a in [-1, 1] and send a > 0 as action 1.
+- IRIS and DIAMOND follow the Atari-100k setting at 64 × 64 (100k environment steps, 200-step episodes as in the other Breakout files). Simplifications: IRIS has a small VQ autoencoder without the perceptual loss and an actor-critic on token embeddings instead of the CNN-LSTM on reconstructed frames; DIAMOND has a small U-Net denoiser and CNN (not CNN-LSTM) reward/termination and actor-critic networks.
 
 ## Pseudocode
 
@@ -590,6 +604,40 @@ for each environment step do
         + c_3 ℓ(Q, r_t + γ avg of 2 random Q⁻(h⁻(s_{t+1}), π(·)))]  (ℓ = cross-entropy on two-hot targets)
     Policy: Σ ρ^t [α log π(a|z_t) − Q(z_t, a)/S]  (S = running 5–95% range of Q, maximum entropy)   ◀
     Polyak update of the target copy
+end for
+```
+
+### W17 IRIS
+
+Parent: W10 · Change: discrete autoencoder tokens + Transformer world model
+
+```text
+Input  : discrete autoencoder (VQ: 64 × 64 frame → 16 tokens), Transformer world model over   ◀
+             [z_0, a_0, z_1, a_1, …] (next tokens, reward sign, done), actor-critic on token embeddings
+Parameters : warm-up steps, train every N steps, batch, imagination horizon H, context C
+for each environment step do
+    Act with the actor (random during warm-up); store (o, a, r, done)
+    every N steps: autoencoder update: reconstruction + codebook + commitment
+    Transformer update: cross-entropy of the next frame tokens + reward sign + BCE(done)   ◀
+    From C real frames: for h = 1 … H: a ~ π; sample the 16 tokens of the next frame one by one; read r̂, d̂   ◀
+    Actor-critic: λ-returns on the imagined trajectory; REINFORCE with value baseline + entropy; value regression
+end for
+```
+
+### W18 DIAMOND
+
+Parent: W10 · Change: pixel diffusion world model + imagined actor-critic
+
+```text
+Input  : diffusion world model D(x_σ; σ, C past frames, actions) with EDM preconditioning (small U-Net),   ◀
+             reward/termination model, actor-critic on the last C frames
+Parameters : warm-up steps, train every N steps, batch, imagination horizon H, denoising steps
+for each environment step do
+    Act with the actor (random during warm-up); store (o, a, r, done)
+    every N steps: denoiser update: σ ~ logN(−0.4, 1.2²), weighted ‖D(x + σε) − x‖² (EDM)   ◀
+    Reward-sign / termination model update
+    From C real frames: for h = 1 … H: a ~ π; next frame by Euler sampling of D (few steps); r̂, d̂   ◀
+    Actor-critic: λ-returns on the imagined trajectory; REINFORCE with value baseline + entropy; value regression
 end for
 ```
 
