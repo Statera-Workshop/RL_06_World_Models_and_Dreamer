@@ -35,8 +35,8 @@ Neural_ODE_HalfCheetah,1,,1.754,0.132,,,,learns,test loss 1.754 -> 0.1324 (no-ch
 Neural_ODE_InvertedPendulum,1,,1.415,0.058,,,,learns,test loss 1.415 -> 0.0577 (no-change 1.327),147.9
 PETS_CartPole,1,55,19.8,68.182,False,,,learns,gain +48.38,371.0
 PETS_HalfCheetah,1,25,-258.863,1053.681,False,,,learns,gain +1312.54,3383.5
-PILCO_InvertedPendulum,1,8,48.4,374.375,False,,,learns,gain +325.98,124.6
-PILCO_MountainCarContinuous,1,6,-86.622,-72.268,False,,,learns,gain +14.35,260.6
+PILCO_InvertedPendulum,1,36,11.2,82.361,False,,,learns,gain +71.16,557.5
+PILCO_MountainCarContinuous,1,6,-85.667,-71.472,False,,,learns,gain +14.19,283.9
 PlaNet_CartPole,1,35,105.0,134.657,False,,,learns,gain +29.66,339.6
 PlaNet_HalfCheetah,1,20,-17.523,-15.736,False,,,learns,gain +1.79,1063.4
 TD_MPC2_HalfCheetah,1,50,-258.863,2255.85,False,,,learns,gain +2514.71,7289.4

@@ -39,8 +39,11 @@ Model information in this README is generated from the working-group model list 
 | S03 | Deep Koopman | W01 → linear latent transition in a learned embedding | [HalfCheetah](HalfCheetah/S03_Deep_Koopman.py)<br>[InvertedPendulum](InvertedPendulum/S03_Deep_Koopman.py) | Planned |  | V10 07_01 |
 | S04 | Deep Kalman Filter | W06 → nonlinear Gaussian state-space model with variational inference | [HalfCheetah](HalfCheetah/S04_Deep_Kalman_Filter.py)<br>[InvertedPendulum](InvertedPendulum/S04_Deep_Kalman_Filter.py) | Planned |  | V10 07_01 |
 | S05 | VRNN | W06 → per-step VAE latent inside an RNN | [HalfCheetah](HalfCheetah/S05_VRNN.py)<br>[InvertedPendulum](InvertedPendulum/S05_VRNN.py) | Planned |  | V10 07_01 |
+| V05 | Black-DROPS | W14 → GP dynamics with black-box (CMA-ES) policy optimization | planned: MountainCarCont, InvertedPendulum | Planned |  | V30 02_05 |
+| R08 | CURL | W04 → contrastive (InfoNCE) pixel representations with SAC | planned: CartPole | Planned |  | V30 04_02 |
+| R09 | Contrastive RL | - → goal-conditioned critic learned by contrastive learning | planned: FrozenLake, MountainCarCont | Planned |  | V30 04_02 |
 
-28 of 29 models have code.
+28 of 32 models have code.
 
 ## Results (report seeds 10-14)
 
@@ -48,6 +51,7 @@ Model information in this README is generated from the working-group model list 
 |---|---|---|---|---|---|
 | Action_conditioned_JEPA_Breakout | 5 | - | - | - | initial_loss 0.7431, final_loss 0.1317, latent_std 0.8804 |
 | AutoEncoder_Breakout | 5 | - | - | - | initial_loss 0.1769, final_loss 6.24e-05, baseline_loss 0.0007518 |
+| DIAMOND_Breakout | 5 | 0/5 | - | 1.130 | - |
 | Deep_Kalman_Filter_HalfCheetah | 5 | - | - | - | initial_loss 1.021, final_loss 2.61, baseline_loss 1.757 |
 | Deep_Kalman_Filter_InvertedPendulum | 5 | - | - | - | initial_loss 1.008, final_loss 0.5941, baseline_loss 1.321 |
 | Deep_Koopman_HalfCheetah | 5 | - | - | - | initial_loss 1.019, final_loss 231.3, baseline_loss 1.757 |
@@ -64,6 +68,7 @@ Model information in this README is generated from the working-group model list 
 | Gaussian_RSSM_CartPole | 5 | 0/5 | - | 188.190 | - |
 | Gaussian_RSSM_HalfCheetah | 5 | 0/5 | - | -258.717 | - |
 | HNN_InvertedPendulum | 5 | - | - | - | initial_loss 1.324, final_loss 0.02742, baseline_loss 1.321 |
+| IRIS_Breakout | 5 | 0/5 | - | 1.254 | - |
 | I_JEPA_Breakout | 5 | - | - | - | initial_loss 0.7359, final_loss 0.03833, latent_std 0.7648 |
 | Latent_Representation_AE_Breakout | 5 | - | - | - | initial_loss 0.1769, final_loss 6.12e-05, baseline_loss 0.0007518 |
 | Latent_Representation_AE_HalfCheetah | 5 | - | - | - | initial_loss 1.057, final_loss 0.1582, baseline_loss 1.066 |
@@ -80,8 +85,8 @@ Model information in this README is generated from the working-group model list 
 | Neural_ODE_InvertedPendulum | 5 | - | - | - | initial_loss 1.335, final_loss 0.02982, baseline_loss 1.321 |
 | PETS_CartPole | 5 | 0/5 | - | 182.273 | - |
 | PETS_HalfCheetah | 5 | 2/5 | 99 | 4630.363 | - |
-| PILCO_InvertedPendulum | 3 | 0/3 | - | 289.776 | - |
-| PILCO_MountainCarContinuous | 5 | 0/5 | - | 1.900 | - |
+| PILCO_InvertedPendulum | 5 | 0/5 | - | 297.811 | - |
+| PILCO_MountainCarContinuous | 5 | 0/5 | - | nan | - |
 | PlaNet_CartPole | 5 | 0/5 | - | 250.294 | - |
 | PlaNet_HalfCheetah | 5 | 0/5 | - | -15.244 | - |
 | TD_MPC2_HalfCheetah | 5 | 3/5 | 123 | 5434.887 | - |
@@ -138,8 +143,8 @@ A quick check that each model learns at all; not a benchmark result. Full tuning
 | Neural_ODE_InvertedPendulum | 1 | 1.415 | 0.058 | learns | test loss 1.415 -> 0.0577 (no-change 1.327) |
 | PETS_CartPole | 1 | 19.8 | 68.182 | learns | gain +48.38 |
 | PETS_HalfCheetah | 1 | -258.863 | 1053.681 | learns | gain +1312.54 |
-| PILCO_InvertedPendulum | 1 | 48.4 | 374.375 | learns | gain +325.98 |
-| PILCO_MountainCarContinuous | 1 | -86.622 | -72.268 | learns | gain +14.35 |
+| PILCO_InvertedPendulum | 1 | 11.2 | 82.361 | learns | gain +71.16 |
+| PILCO_MountainCarContinuous | 1 | -85.667 | -71.472 | learns | gain +14.19 |
 | PlaNet_CartPole | 1 | 105.0 | 134.657 | learns | gain +29.66 |
 | PlaNet_HalfCheetah | 1 | -17.523 | -15.736 | learns | gain +1.79 |
 | TD_MPC2_HalfCheetah | 1 | -258.863 | 2255.85 | learns | gain +2514.71 |
